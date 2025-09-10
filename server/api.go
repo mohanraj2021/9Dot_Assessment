@@ -80,12 +80,13 @@ func (server *Server) uploadFile(c fiber.Ctx) error {
 	// Publish to NATS
 	msgBytes, marshlErr := json.Marshal(metadata)
 	if marshlErr != nil {
-		server.Log.Error("file error", zap.String("error", err.Error()))
+		server.Log.Error("file error", zap.String("error", marshlErr.Error()))
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 			"error": fmt.Sprintf("Failed to marshal metadata: %v", err),
 		})
 	}
 	if err := helpers.NatsPublisher(server.Nats, types.Nats_File_Subject, msgBytes); err != nil {
+		server.Log.Error("file error", zap.String("error", err.Error()))
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
 			"error": fmt.Sprintf("Failed to publish to NATS: %v", err),
 		})
