@@ -91,14 +91,6 @@ func (server *Server) uploadFile(c fiber.Ctx) error {
 		})
 	}
 
-	// data, metaDataErr := helpers.NatsSubscriber(server.Nats, types.Nats_File_Subject, metadata)
-	// if metaDataErr != nil {
-	// 	server.Log.Error("file error", zap.String("error", err.Error()))
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
-	// 		"error": fmt.Sprintf("Failed to get metadata: %v", err),
-	// 	})
-	// }
-
 	c.Status(fiber.StatusOK).JSON(fiber.Map{
 		"data": metadata,
 	})
