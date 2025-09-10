@@ -100,7 +100,7 @@ func (server *Server) uploadFile(c fiber.Ctx) error {
 	// }
 
 	c.Status(fiber.StatusOK).JSON(fiber.Map{
-		"data": "no data",
+		"data": metadata,
 	})
 	return nil
 }
